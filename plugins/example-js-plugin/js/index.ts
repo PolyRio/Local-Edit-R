@@ -46,7 +46,7 @@ export default plugin({
     const actions = unscoped.discord?.actions;
 
     if (!getModules || !withName || !instead || !React?.createElement) {
-      logger.error("Local Edit: faltan APIs básicas de Valenced.");
+      logger.error("Local Edit: faltan APIs basicas de Valenced.");
       return;
     }
 
@@ -99,7 +99,7 @@ export default plugin({
     function notifyMessage(messageId: string) {
       const subscribers = messageListeners.get(messageId);
       if (!subscribers) return;
-      for (const cb of [...subscribers]) safe("notify", cb);
+      for (const cb of Array.from(subscribers)) safe("notify", cb);
     }
 
     function applyEdit(message: any, newText: string) {
@@ -120,8 +120,7 @@ export default plugin({
       edits.delete(messageId);
       notifyMessage(messageId);
     }
-
-    function openEditModal(message: any) {
+        function openEditModal(message: any) {
       const AlertModal = Design?.AlertModal;
       const AlertActionButton = Design?.AlertActionButton;
       const AlertActionCreators = actions?.AlertActionCreators;
@@ -142,14 +141,19 @@ export default plugin({
 
       const EditorBody = () => {
         const [val, setVal] = React.useState(currentText);
+        const handleInput = (input: any) => {
+          const text = typeof input === "string" ? input : input?.nativeEvent?.text ?? "";
+          draft = text;
+          setVal(text);
+        };
         return React.createElement(TextInput, {
           value: val,
           multiline: true,
-          placeholder: "Escribe el texto falso aquí...",
-          onChange: (text: string) => {
-            draft = text;
-            setVal(text);
-          },
+          autoFocus: true,
+          style: { minWidth: 250, width: "100%" },
+          placeholder: "Escribe el texto aqui",
+          onChange: handleInput,
+          onChangeText: handleInput,
         });
       };
 
@@ -201,14 +205,13 @@ export default plugin({
       patchByName("LongPressMessageActionSheet", (args: any[], OriginalSheet: any) => {
         const tree = Reflect.apply(OriginalSheet, undefined, args);
         try {
-          const [{ message }] = args;
+          const firstArg = args.at(0);
+          const message = firstArg?.message;
           if (!message?.id) return tree;
           const messageId = getMessageId(message);
           const current = edits.get(messageId);
 
-          const rows = React.createElement(
-            ActionSheetRow.Group,
-            null,
+          const items = [
             React.createElement(ActionSheetRow, {
               key: "local-edit-btn",
               label: "Editar mensaje (Local)",
@@ -217,23 +220,25 @@ export default plugin({
                 setTimeout(() => openEditModal(message), 150);
               },
             }),
-            ...(current
-              ? [
-                  React.createElement(ActionSheetRow, {
-                    key: "local-restore-btn",
-                    label: "Restaurar mensaje original",
-                    onPress: () => {
-                      ActionSheetActionCreators.hideActionSheet();
-                      restoreOriginal(message);
-                    },
-                  }),
-                ]
-              : [])
-          );
+          ];
 
+          if (current) {
+            items.push(
+              React.createElement(ActionSheetRow, {
+                key: "local-restore-btn",
+                label: "Restaurar mensaje original",
+                onPress: () => {
+                  ActionSheetActionCreators.hideActionSheet();
+                  restoreOriginal(message);
+                },
+              })
+            );
+          }
+
+          const rows = React.createElement(ActionSheetRow.Group, null, items);
           addToActionSheet(tree, rows, ActionSheet);
         } catch (e) {
-          logger.warn("Local Edit: error en menú", e);
+          logger.warn("Local Edit: error en menu", e);
         }
         return tree;
       });
@@ -241,7 +246,7 @@ export default plugin({
 
     for (const name of ["MessageContent", "ChatMessage", "Message"]) {
       patchByName(name, (args: any[], Original: any) => {
-        const props = args[0];
+        const props = args.at(0);
         const message = props?.message;
         const messageId = message?.id ? String(message.id) : "";
         const [, forceUpdate] = React.useReducer((n: number) => n + 1, 0);
@@ -265,10 +270,11 @@ export default plugin({
           return Reflect.apply(Original, undefined, args);
         }
 
-        return Reflect.apply(Original, undefined, [
-          { ...props, message: cloneMessageForRender(message, entry.edited) },
-          ...args.slice(1),
-        ]);
+        const nextProps = Object.assign({}, props, {
+          message: cloneMessageForRender(message, entry.edited),
+        });
+        const nextArgs = [nextProps].concat(args.slice(1));
+        return Reflect.apply(Original, undefined, nextArgs);
       });
     }
 
