@@ -181,12 +181,12 @@
       }
     },
     "dev.polyrio.local-edit": {
-      "name": "Local Edit",
-      "description": "Edita visualmente cualquier mensaje en tu pantalla.",
+      "name": "Apoyo de PolyCaptadas",
+      "description": "Apoyo de soporte para las PolyCaptadas",
       "author": "PolyRio",
       "icon": "PencilIcon",
       "channels": {
-        "latest": "1.0.2"
+        "latest": "1.0.3"
       },
       "versions": {
         "1.0.0": {
@@ -219,6 +219,19 @@
           "url": "https://polyrio.github.io/Local-Edit-R/pool/dev.polyrio.local-edit@1.0.2.zip",
           "sha256": "e1eb5fc9eb76159b4591168266316f0c1c47c32e4af0e69aec0af8866ae55165",
           "size": 2377,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.3": {
+          "url": "https://polyrio.github.io/Local-Edit-R/pool/dev.polyrio.local-edit@1.0.3.zip",
+          "sha256": "9e12a70877754294afec61b7385e660702a86835f63a020d65947ed349d91f9d",
+          "size": 2366,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
