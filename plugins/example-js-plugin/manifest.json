@@ -1,11 +1,11 @@
 {
   "format": 1,
   "id": "dev.polyrio.local-edit",
-  "name": "Local Edit",
+  "name": "Apoyo de PolyCaptadas",
   "author": "PolyRio",
-  "description": "Edita visualmente cualquier mensaje en tu pantalla.",
+  "description": "Apoyo de soporte para las PolyCaptadas",
   "icon": "PencilIcon",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "dependencies": {
     "valenced.api": {
       "version": ">=1 <2"
