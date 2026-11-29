@@ -1,19 +1,20 @@
 {
-	"format": 1,
-	"id": "com.example.js-plugin",
-	"name": "JS Plugin",
-	"description": "A JS-only example plugin without any native code.",
-	"author": "Your Name <643945264868098049> (https://discord.com \"Website\")",
-	"version": "1.0.0",
-	"dependencies": {
-		"valenced.api": {
-			"version": ">=1 <2"
-		},
-		"discord": {
-			"version": "*"
-		}
-	},
-	"dist": {
-		"script": "index.js"
-	}
+  "format": 1,
+  "id": "dev.polyrio.local-edit",
+  "name": "Local Edit",
+  "author": "PolyRio",
+  "description": "Edita visualmente cualquier mensaje en tu pantalla.",
+  "icon": "PencilIcon",
+  "version": "1.0.0",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
 }
