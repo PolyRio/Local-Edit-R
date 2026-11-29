@@ -186,12 +186,25 @@
       "author": "PolyRio",
       "icon": "PencilIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://polyrio.github.io/Local-Edit-R/pool/dev.polyrio.local-edit@1.0.0.zip",
           "sha256": "4107139bd8a91a84898b68f3fec391c7b9cd185cc17a0716c1883cdb7c2ca4b6",
+          "size": 2305,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://polyrio.github.io/Local-Edit-R/pool/dev.polyrio.local-edit@1.0.1.zip",
+          "sha256": "78773dc6bf28e05d858fe8385d327c553820df46fc928b55000293b6cc5dffb7",
           "size": 2305,
           "dependencies": {
             "valenced.api": {
